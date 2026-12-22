@@ -1,1 +1,10 @@
+Package: com.yourname.pogo-spoofer
+Name: PoGo Spoofer
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Description: Location spoofer for Pokemon GO (coords over HTTPS)
+Maintainer: you
+Author: you
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
 
