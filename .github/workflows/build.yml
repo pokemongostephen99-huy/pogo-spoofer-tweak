@@ -8,8 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # Changed from 'theos/theos' to 'sugoi/theos' to fix access error
-    container: sugoi/theos:latest
+    container: sugoi/theos:latest  # <--- This line matters! Make sure it says sugoi, not theos
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,10 +52,8 @@ jobs:
           EOF
           cd ..
 
+      - name: Install Wrangler
+        run: npm install -g wrangler
+
       - name: Deploy to Cloudflare Pages
-        uses: cloudflare/pages-action@v1
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: pogo-spoofer-repo
-          directory: ./site
+        run: npx wrangler pages deploy site --project-name=pogo-spoofer-repo --branch main --token=${{ secrets.CLOUDFLARE_API_TOKEN }} --account-id=${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
