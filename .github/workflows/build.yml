@@ -8,7 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: theos/theos:latest
+    # Changed from 'theos/theos' to 'sugoi/theos' to fix access error
+    container: sugoi/theos:latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,4 +60,3 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           projectName: pogo-spoofer-repo
           directory: ./site
-
