@@ -8,5 +8,6 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME = pogo-spoofer
 pogo-spoofer_FILES = Tweak.x
 
-include $(THEOS_MAKE_PATH)/tweak.mk
+LDFLAGS += -ldl
 
+include $(THEOS_MAKE_PATH)/tweak.mk
